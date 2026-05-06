@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spam Musubi — Hawaii's Beloved Snack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;family=DM+Mono:wght@400;500&amp;family=Bebas+Neue&amp;display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF6EE;
+    --rice: #F2ECD8;
+    --seaweed: #1A2318;
+    --spam-pink: #D4614A;
+    --spam-dark: #9E3A25;
+    --soy: #4A2C0A;
+    --gold: #C89A3A;
+    --muted: #7A6A5A;
+    --white: #FFFDF8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--seaweed);
+    font-family: 'Libre Baskerville', Georgia, serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ─────────────────────────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: var(--seaweed);
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rice);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    background: var(--seaweed);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 4rem 5rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    opacity: 0.15;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 7vw, 7.5rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    margin-bottom: 1.8rem;
+  }
+
+  .hero-title span { color: var(--spam-pink); }
+
+  .hero-desc {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: #B0A898;
+    max-width: 38ch;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    background: var(--spam-pink);
+    color: var(--white);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 1rem 2.2rem;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    width: fit-content;
+  }
+
+  .hero-cta:hover { background: var(--spam-dark); transform: translateY(-2px); }
+
+  .hero-right {
+    background: var(--rice);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem;
+    position: relative;
+  }
+
+  .hero-right::before {
+    content: '食';
+    position: absolute;
+    font-size: 22rem;
+    color: rgba(26,35,24,0.04);
+    font-family: serif;
+    right: -1rem;
+    bottom: -2rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .musubi-illustration {
+    position: relative;
+    width: 260px;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  /* ── STRIP ───────────────────────────── */
+  .ticker-strip {
+    background: var(--spam-pink);
+    padding: 0.9rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-track {
+    display: inline-flex;
+    animation: ticker 22s linear infinite;
+  }
+
+  .ticker-track span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--white);
+    padding: 0 2.5rem;
+  }
+
+  .ticker-track span.dot { color: rgba(255,255,255,0.5); }
+
+  @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  /* ── ORIGIN ──────────────────────────── */
+  .origin {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 85vh;
+  }
+
+  .origin-img {
+    background: var(--seaweed);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .origin-pattern {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    opacity: 0.07;
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--gold) 0, var(--gold) 1px,
+      transparent 0, transparent 50%
+    );
+    background-size: 16px 16px;
+  }
+
+  .origin-year {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 12rem;
+    color: var(--gold);
+    opacity: 0.18;
+    position: absolute;
+    bottom: -1rem;
+    left: -0.5rem;
+    line-height: 1;
+  }
+
+  .origin-badge {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+
+  .origin-badge-ring {
+    width: 200px;
+    height: 200px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    position: relative;
+  }
+
+  .origin-badge-ring::before {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    border: 1px dashed rgba(200,154,58,0.4);
+    border-radius: 50%;
+  }
+
+  .origin-badge-icon {
+    font-size: 4.5rem;
+  }
+
+  .origin-badge-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .origin-text {
+    background: var(--white);
+    padding: 6rem 5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--spam-pink);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    line-height: 1;
+    letter-spacing: 0.03em;
+    color: var(--seaweed);
+    margin-bottom: 1.8rem;
+  }
+
+  .body-text {
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+    max-width: 50ch;
+  }
+
+  /* ── ANATOMY ─────────────────────────── */
+  .anatomy {
+    background: var(--seaweed);
+    padding: 7rem 5rem;
+    text-align: center;
+  }
+
+  .anatomy .section-label { color: var(--gold); }
+  .anatomy .section-title { color: var(--white); margin-bottom: 4rem; }
+
+  .anatomy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .anatomy-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(200,154,58,0.15);
+    padding: 2.5rem 2rem;
+    text-align: left;
+    transition: background 0.2s, border-color 0.2s;
+    cursor: default;
+  }
+
+  .anatomy-card:hover {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(200,154,58,0.4);
+  }
+
+  .anatomy-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    margin-bottom: 1rem;
+  }
+
+  .anatomy-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.9rem;
+    color: var(--white);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.8rem;
+  }
+
+  .anatomy-desc {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: #7A8A76;
+  }
+
+  /* ── RECIPE ──────────────────────────── */
+  .recipe {
+    background: var(--rice);
+    padding: 8rem 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .recipe-header { position: sticky; top: 100px; }
+
+  .ingredients-list {
+    margin-top: 2rem;
+    list-style: none;
+  }
+
+  .ingredients-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid rgba(26,35,24,0.1);
+    font-size: 0.9rem;
+    color: var(--seaweed);
+  }
+
+  .ing-qty {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--spam-pink);
+    min-width: 60px;
+  }
+
+  .steps-list { list-style: none; }
+
+  .step-item {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--spam-pink);
+    line-height: 1;
+    opacity: 0.6;
+  }
+
+  .step-text {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--muted);
+    padding-top: 0.4rem;
+  }
+
+  .step-text strong {
+    color: var(--seaweed);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  /* ── VARIATIONS ──────────────────────── */
+  .variations {
+    background: var(--white);
+    padding: 8rem 5rem;
+    text-align: center;
+  }
+
+  .variations .section-title { margin-bottom: 0.5rem; }
+
+  .variations-sub {
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 4rem;
+  }
+
+  .var-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    text-align: left;
+  }
+
+  .var-card {
+    background: var(--cream);
+    border: 1px solid rgba(26,35,24,0.08);
+    padding: 2rem 1.5rem;
+    position: relative;
+    transition: transform 0.2s;
+  }
+
+  .var-card:hover { transform: translateY(-4px); }
+
+  .var-emoji {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .var-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--seaweed);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.04em;
+  }
+
+  .var-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .var-tag {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--spam-pink);
+  }
+
+  /* ── TIPS ────────────────────────────── */
+  .tips {
+    background: var(--seaweed);
+    padding: 6rem 5rem;
+  }
+
+  .tips-inner {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .tips .section-label { color: var(--gold); }
+  .tips .section-title { color: var(--white); margin-bottom: 3rem; }
+
+  .tip-item {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    align-items: start;
+  }
+
+  .tip-icon {
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid rgba(200,154,58,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .tip-text {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: #9A9E97;
+    padding-top: 0.6rem;
+  }
+
+  .tip-text strong {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+  }
+
+  /* ── FOOTER ──────────────────────────── */
+  footer {
+    background: #111A10;
+    padding: 4rem 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(200,154,58,0.2);
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+  }
+
+  .footer-tagline {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: #4A5445;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 3rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #4A5445;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: #2A3028;
+    letter-spacing: 0.1em;
+  }
+
+  @media (max-width: 900px) {
+    .hero, .origin, .recipe { grid-template-columns: 1fr; }
+    .hero-left { min-height: 70vh; }
+    .hero-right { min-height: 50vh; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    .anatomy-grid, .var-grid { grid-template-columns: 1fr 1fr; }
+    .recipe { padding: 4rem 2rem; gap: 3rem; }
+    .recipe-header { position: static; }
+    footer { flex-direction: column; gap: 2rem; text-align: center; }
+    .anatomy, .variations, .tips { padding: 4rem 2rem; }
+    .origin-text { padding: 4rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Spam Musubi</div>
+  <ul class="nav-links">
+    <li><a href="#origin">Origin</a></li>
+    <li><a href="#anatomy">Anatomy</a></li>
+    <li><a href="#recipe">Recipe</a></li>
+    <li><a href="#variations">Variations</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Hawaii's Iconic Street Food</p>
+    <h1 class="hero-title">Spam<br><span>Musubi</span></h1>
+    <p class="hero-desc">A beloved fusion of Japanese onigiri tradition and American canned meat, born in the Hawaiian islands and eaten everywhere from gas stations to fancy restaurants.</p>
+    <a href="#recipe" class="hero-cta">Make Your Own →</a>
+  </div>
+  <div class="hero-right">
+    <!-- SVG Illustration of Spam Musubi -->
+    <div class="musubi-illustration">
+      <svg viewBox="0 0 260 320" xmlns="http://www.w3.org/2000/svg" width="260">
+        <!-- Nori wrap -->
+        <rect x="40" y="60" width="180" height="200" rx="6" fill="#1A2318"/>
+        <!-- Rice bottom -->
+        <rect x="52" y="170" width="156" height="80" rx="4" fill="#F2ECD8"/>
+        <!-- Rice top -->
+        <rect x="52" y="60" width="156" height="60" rx="4" fill="#F2ECD8"/>
+        <!-- Spam slice -->
+        <rect x="52" y="125" width="156" height="50" rx="3" fill="#D4614A"/>
+        <!-- Spam details -->
+        <rect x="65" y="138" width="130" height="3" rx="1.5" fill="#C0523C" opacity="0.6"/>
+        <rect x="65" y="147" width="130" height="3" rx="1.5" fill="#C0523C" opacity="0.6"/>
+        <!-- Glaze shine on spam -->
+        <rect x="65" y="128" width="50" height="10" rx="2" fill="#E87860" opacity="0.35"/>
+        <!-- Nori side strips -->
+        <rect x="40" y="60" width="12" height="200" rx="3" fill="#0F1A0D"/>
+        <rect x="208" y="60" width="12" height="200" rx="3" fill="#0F1A0D"/>
+        <!-- Rice texture dots -->
+        <circle cx="90" cy="95" r="2" fill="#DDD5BE" opacity="0.6"/>
+        <circle cx="105" cy="85" r="1.5" fill="#DDD5BE" opacity="0.5"/>
+        <circle cx="130" cy="100" r="2" fill="#DDD5BE" opacity="0.6"/>
+        <circle cx="155" cy="88" r="1.5" fill="#DDD5BE" opacity="0.5"/>
+        <circle cx="170" cy="100" r="2" fill="#DDD5BE" opacity="0.6"/>
+        <circle cx="85" cy="108" r="1.5" fill="#DDD5BE" opacity="0.5"/>
+        <circle cx="120" cy="110" r="2" fill="#DDD5BE" opacity="0.5"/>
+        <circle cx="150" cy="108" r="2" fill="#DDD5BE" opacity="0.6"/>
+        <circle cx="175" cy="115" r="1.5" fill="#DDD5BE" opacity="0.5"/>
+        <!-- Rice bottom texture -->
+        <circle cx="90" cy="200" r="2" fill="#DDD5BE" opacity="0.6"/>
+        <circle cx="110" cy="215" r="1.5" fill="#DDD5BE" opacity="0.5"/>
+        <circle cx="135" cy="205" r="2" fill="#DDD5BE" opacity="0.6"/>
+        <circle cx="160" cy="220" r="1.5" fill="#DDD5BE" opacity="0.5"/>
+        <circle cx="175" cy="205" r="2" fill="#DDD5BE" opacity="0.6"/>
+        <circle cx="95" cy="235" r="1.5" fill="#DDD5BE" opacity="0.5"/>
+        <circle cx="125" cy="240" r="2" fill="#DDD5BE" opacity="0.5"/>
+        <circle cx="155" cy="235" r="2" fill="#DDD5BE" opacity="0.6"/>
+        <!-- Sesame seeds -->
+        <ellipse cx="88" cy="92" rx="3" ry="1.5" fill="#C89A3A" opacity="0.5"/>
+        <ellipse cx="160" cy="105" rx="3" ry="1.5" fill="#C89A3A" opacity="0.5"/>
+        <ellipse cx="120" cy="85" rx="3" ry="1.5" fill="#C89A3A" opacity="0.45"/>
+        <!-- Bottom label tag -->
+        <rect x="80" y="278" width="100" height="24" rx="3" fill="#C89A3A" opacity="0.9"/>
+        <text x="130" y="294" text-anchor="middle" font-family="'DM Mono', monospace" font-size="8" fill="#FAF6EE" letter-spacing="2">MADE WITH ♥</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER STRIP -->
+<div class="ticker-strip">
+  <div class="ticker-track">
+    <span>Rice</span><span class="dot">✦</span>
+    <span>Spam</span><span class="dot">✦</span>
+    <span>Nori</span><span class="dot">✦</span>
+    <span>Shoyu</span><span class="dot">✦</span>
+    <span>Mirin</span><span class="dot">✦</span>
+    <span>Hawaii</span><span class="dot">✦</span>
+    <span>Aloha Spirit</span><span class="dot">✦</span>
+    <span>Umami</span><span class="dot">✦</span>
+    <span>Street Food</span><span class="dot">✦</span>
+    <span>Rice</span><span class="dot">✦</span>
+    <span>Spam</span><span class="dot">✦</span>
+    <span>Nori</span><span class="dot">✦</span>
+    <span>Shoyu</span><span class="dot">✦</span>
+    <span>Mirin</span><span class="dot">✦</span>
+    <span>Hawaii</span><span class="dot">✦</span>
+    <span>Aloha Spirit</span><span class="dot">✦</span>
+    <span>Umami</span><span class="dot">✦</span>
+    <span>Street Food</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- ORIGIN -->
+<section class="origin" id="origin">
+  <div class="origin-img">
+    <div class="origin-pattern"></div>
+    <div class="origin-year">1940s</div>
+    <div class="origin-badge">
+      <div class="origin-badge-ring">
+        <span class="origin-badge-icon">🌺</span>
+      </div>
+      <p class="origin-badge-text">Born in Hawaii</p>
+    </div>
+  </div>
+  <div class="origin-text">
+    <p class="section-label">Origin Story</p>
+    <h2 class="section-title">Where East Meets West on a Block of Rice</h2>
+    <p class="body-text">During World War II, Spam became a staple food across Hawaii as supply lines favored shelf-stable proteins. Japanese American families began incorporating it into their cuisine — slicing it, glazing it with soy sauce and sugar, and pressing it onto seasoned rice just as they would with fish for onigiri.</p>
+    <p class="body-text">The result was something entirely new: a practical, portable, deeply satisfying snack that captured the multicultural soul of Hawaii. Barbara Funamura is often credited with inventing the modern form in the 1980s, using an empty Spam can as a mold.</p>
+    <p class="body-text">Today, musubi is as Hawaiian as a plate lunch or a shave ice — sold in every convenience store, gas station, and school cafeteria across the islands, and exported to hearts worldwide.</p>
+  </div>
+</section>
+
+<!-- ANATOMY -->
+<section class="anatomy" id="anatomy">
+  <p class="section-label">The Science of Simplicity</p>
+  <h2 class="section-title">Anatomy of a Perfect Musubi</h2>
+  <div class="anatomy-grid">
+    <div class="anatomy-card">
+      <p class="anatomy-num">01 — Foundation</p>
+      <p class="anatomy-name">Nori</p>
+      <p class="anatomy-desc">Dried seaweed sheet wraps the entire block. It softens slightly where it meets the rice, creating a slightly chewy, mineral-rich shell that holds everything together.</p>
+    </div>
+    <div class="anatomy-card">
+      <p class="anatomy-num">02 — Base</p>
+      <p class="anatomy-name">Sushi Rice</p>
+      <p class="anatomy-desc">Short-grain Japanese rice seasoned with rice vinegar, sugar, and salt. Sticky enough to hold its form, but tender enough to melt with each bite. Never mushy.</p>
+    </div>
+    <div class="anatomy-card">
+      <p class="anatomy-num">03 — Heart</p>
+      <p class="anatomy-name">Spam</p>
+      <p class="anatomy-desc">Sliced thick and pan-fried in a teriyaki glaze — shoyu, mirin, sugar. Caramelized edges, salty-sweet interior. This is the one ingredient you cannot substitute.</p>
+    </div>
+    <div class="anatomy-card">
+      <p class="anatomy-num">04 — Glaze</p>
+      <p class="anatomy-name">Teriyaki</p>
+      <p class="anatomy-desc">Equal parts soy sauce and sugar, with a splash of mirin. Reduced until glossy. Lacquers the Spam and seeps into the rice — the binding flavor of the whole composition.</p>
+    </div>
+    <div class="anatomy-card">
+      <p class="anatomy-num">05 — Texture</p>
+      <p class="anatomy-name">Furikake</p>
+      <p class="anatomy-desc">Optional but beloved: a sprinkle of sesame seeds, dried fish, and seaweed flakes between the rice layers adds depth, crunch, and a burst of umami.</p>
+    </div>
+    <div class="anatomy-card">
+      <p class="anatomy-num">06 — The Tool</p>
+      <p class="anatomy-name">The Mold</p>
+      <p class="anatomy-desc">A musubi press (or the Spam can itself) compresses rice into a firm rectangle. This step is non-negotiable — the dense, compact block is what makes musubi, musubi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RECIPE -->
+<section class="recipe" id="recipe">
+  <div class="recipe-header">
+    <p class="section-label">Classic Recipe</p>
+    <h2 class="section-title">How to Make It</h2>
+    <p class="body-text" style="max-width:36ch;">The basic recipe takes about 30 minutes. This makes 8 musubi — enough to share, if you're generous.</p>
+
+    <ul class="ingredients-list">
+      <li><span class="ing-qty">3 cups</span> Japanese short-grain rice, cooked &amp; warm</li>
+      <li><span class="ing-qty">2 tbsp</span> rice vinegar</li>
+      <li><span class="ing-qty">1 tbsp</span> sugar (for rice)</li>
+      <li><span class="ing-qty">1 tsp</span> salt</li>
+      <li><span class="ing-qty">1 can</span> Spam (classic), 8 slices</li>
+      <li><span class="ing-qty">3 tbsp</span> soy sauce</li>
+      <li><span class="ing-qty">2 tbsp</span> sugar (for glaze)</li>
+      <li><span class="ing-qty">1 tbsp</span> mirin</li>
+      <li><span class="ing-qty">4 sheets</span> nori, halved crosswise</li>
+      <li><span class="ing-qty">2 tbsp</span> furikake (optional)</li>
+    </ul>
+  </div>
+
+  <div>
+    <p class="section-label" style="margin-bottom:2rem;">Instructions</p>
+    <ol class="steps-list">
+      <li class="step-item">
+        <span class="step-num">01</span>
+        <p class="step-text"><strong>Season the rice.</strong> While rice is still warm, fold in rice vinegar, sugar, and salt using a rice paddle or spatula. Fan and fold until it has a glossy sheen. Cover with a damp cloth to keep warm.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-num">02</span>
+        <p class="step-text"><strong>Slice and fry the Spam.</strong> Cut into 8 equal slices, about 1cm thick. Pan-fry over medium-high heat for 2–3 minutes per side until golden brown edges appear.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-num">03</span>
+        <p class="step-text"><strong>Make the glaze.</strong> Mix soy sauce, sugar, and mirin in a small bowl. Pour into the pan over the Spam and cook 1–2 minutes, flipping to coat. The sauce should bubble and reduce to a thick lacquer.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-num">04</span>
+        <p class="step-text"><strong>Mold the rice.</strong> Lay a nori sheet face-down. Place your musubi mold (or Spam can) in the center. Press a firm layer of rice into the mold — about 1.5cm deep. Sprinkle furikake if using.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-num">05</span>
+        <p class="step-text"><strong>Add the Spam.</strong> Place one glazed Spam slice on top of the rice in the mold. Press gently to compact everything. Lift the mold away carefully.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-num">06</span>
+        <p class="step-text"><strong>Wrap in nori.</strong> Fold the nori strip up and over both sides of the rice-and-Spam block, sealing it underneath. Dampen the edge with water to stick. Repeat for all 8. Eat immediately or wrap in plastic wrap for later.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- VARIATIONS -->
+<section class="variations" id="variations">
+  <p class="section-label">Beyond the Classic</p>
+  <h2 class="section-title">Popular Variations</h2>
+  <p class="variations-sub">The musubi is a canvas. Here are the most loved riffs.</p>
+  <div class="var-grid">
+    <div class="var-card">
+      <span class="var-emoji">🥚</span>
+      <span class="var-tag">Breakfast</span>
+      <p class="var-name">Egg Musubi</p>
+      <p class="var-desc">A fried egg added between rice and Spam. Runny yolk optional. Often wrapped with the nori on the outside of everything.</p>
+    </div>
+    <div class="var-card">
+      <span class="var-emoji">🌶️</span>
+      <span class="var-tag">Spicy</span>
+      <p class="var-name">Sriracha Musubi</p>
+      <p class="var-desc">Spam glazed with a sriracha-honey sauce instead of classic teriyaki. A sweet heat that pairs perfectly with cold rice.</p>
+    </div>
+    <div class="var-card">
+      <span class="var-emoji">🧀</span>
+      <span class="var-tag">Fusion</span>
+      <p class="var-name">Cheese Musubi</p>
+      <p class="var-desc">A slice of American cheese melted directly onto the Spam in the pan. Gooey, salty, and deeply satisfying in ways that defy explanation.</p>
+    </div>
+    <div class="var-card">
+      <span class="var-emoji">🌿</span>
+      <span class="var-tag">Light</span>
+      <p class="var-name">Furikake Musubi</p>
+      <p class="var-desc">Heavy on the furikake, lighter on the Spam. Sometimes made with just rice and nori — the purist's version, focused on texture and seasoning.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section class="tips">
+  <div class="tips-inner">
+    <p class="section-label">Pro Tips</p>
+    <h2 class="section-title">Secrets of the Craft</h2>
+    <div class="tip-item">
+      <div class="tip-icon">🌡️</div>
+      <p class="tip-text"><strong>Rice Temperature</strong>Use rice that's warm, not hot. Too hot and the nori wilts; too cold and the rice won't stick. Body temperature is the sweet spot.</p>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon">🧱</div>
+      <p class="tip-text"><strong>Compress Firmly</strong>Don't be shy when pressing rice into the mold. Firm compression is the difference between musubi that holds its shape and one that falls apart at first bite.</p>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon">⏱️</div>
+      <p class="tip-text"><strong>Wrap While Warm</strong>The nori adheres best when the rice is still slightly warm. Wrap immediately after molding for a clean, tight seal that won't unravel.</p>
+    </div>
+    <div class="tip-item">
+      <div class="tip-icon">🫙</div>
+      <p class="tip-text"><strong>Storage</strong>Best eaten within 2–3 hours. If making ahead, wrap tightly in plastic wrap and keep at room temperature — never refrigerate, as it makes the rice hard and chalky.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">Spam Musubi</div>
+    <p class="footer-tagline">Hawaii's favorite snack, forever</p>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#origin">Origin</a></li>
+    <li><a href="#anatomy">Anatomy</a></li>
+    <li><a href="#recipe">Recipe</a></li>
+    <li><a href="#variations">Variations</a></li>
+  </ul>
+  <p class="footer-copy">Made with aloha ✦ No affiliation with Hormel Foods</p>
+</footer>
+
+</body>
+</html>
